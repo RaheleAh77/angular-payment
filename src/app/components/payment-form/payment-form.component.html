@@ -1,0 +1,24 @@
+<form autocomplete="off">
+    <input type="hidden" name="paymentDetailId" />
+    <div class="form-group mt-3">
+      <label for="cardOwnerName">مالک کارت</label>
+      <input type="text" class="form-control form-control-lg mt-2" id="cardOwnerName" placeholder="نام و نام خانوادگی" name="cardOwnerName">
+    </div>
+    <div class="form-group mt-3">
+      <label for="cardNumber">شماره کارت</label>
+      <input type="text" class="form-control form-control-lg mt-2" id="cardNumber" placeholder="شماره 16 رقمی" name="cardNumber" required maxlength="16" minlength="16">
+    </div>
+    <div class="form-row mt-3">
+      <div class="form-group col-md-6 mt-3">
+        <label for="securityCode">کد امنیتی</label>
+        <input type="password" class="form-control form-control-lg mt-2" id="securityCode" placeholder="CVV" name="securityCode">
+      </div>
+      <div class="form-group col-md-6 mt-3">
+        <label for="expirationDate">تاریخ انقضا</label>
+        <input type="text" class="form-control form-control-lg mt-2" id="expirationDate" placeholder="MM/YY" name="expirationDate">
+      </div>
+    </div>
+    <div class="form-group mt-3">
+      <button class="btn btn-info text-white btn-lg btn-block w-100" type="submit">ثبت</button>
+    </div>
+  </form>

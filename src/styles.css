@@ -27,7 +27,6 @@ body {
     border-radius: 5px;
   }
   .form-row .form-group {
-    margin-right: 15px;
     margin-left: 15px;
   }
   .btn-info {
@@ -38,9 +37,8 @@ body {
     background-color: #fff;
     border-radius: 10px;
   }
-  .thead-light {
-    background-color: #3498db;
-    color: #fff;
+  thead.thead-light {
+    --bs-table-bg: #eee;
   }
   .table td,
   .table th {
