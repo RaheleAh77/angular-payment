@@ -10,12 +10,9 @@ import { PaymentService } from 'src/app/services/payment.service';
 })
 export class PaymentFormComponent {
   constructor(private paymentService:PaymentService){}
-  onSubmit(form: NgForm) {
-    const paymentDetail: PaymentDetail = form.value;
-    this.paymentService.postPaymentDetail(paymentDetail).subscribe({
-      next: (res) => {
-        console.log(res);
-      }
-    })
+  onSubmit(formData: NgForm) {
+    const paymentInfo: PaymentDetail = formData.value;
+    this.paymentService.postPaymentDetail(paymentInfo);
+    formData.reset();
   }
 }

@@ -1,7 +1,7 @@
 export interface PaymentDetail {
-  PeymanetDetailId: number;
-  CardOwnerName: string;
-  CardNumber: string;
-  ExpirationDate: string;
-  SecurityCode: string;
+  paymentDetailId: number;
+  cardOwnerName: string;
+  cardNumber: string;
+  expirationDate: string;
+  securityCode: string;
 }
