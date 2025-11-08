@@ -17,4 +17,8 @@ export class PaymentDetailsComponent implements OnInit {
     });
     this.paymentService.getPaymentDetail();
   }
+
+  updateCurrentPayment(paymentDetail: PaymentDetail) {
+    this.paymentService.currentPaymentDetail.next({...paymentDetail});
+  }
 }

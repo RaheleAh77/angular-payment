@@ -16,7 +16,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let item of paymentDetails">
+          <tr *ngFor="let item of paymentDetails" (click)="updateCurrentPayment(item)">
             <td>{{item.cardOwnerName}}</td>
             <td>{{item.cardNumber}}</td>
             <td>{{item.expirationDate}}</td>

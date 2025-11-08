@@ -1,5 +1,5 @@
 export interface PaymentDetail {
-  paymentDetailId: number;
+  paymentDetailId?: number;
   cardOwnerName: string;
   cardNumber: string;
   expirationDate: string;

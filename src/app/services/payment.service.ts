@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { PaymentDetail } from './payment.model';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Subject } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class PaymentService {
@@ -9,6 +9,7 @@ export class PaymentService {
 
   readonly baseUrl = 'http://localhost:5293/api/PaymentDetails';
   paymentListChanged = new BehaviorSubject<PaymentDetail[]>([]);
+  currentPaymentDetail = new Subject<PaymentDetail>();
 
   postPaymentDetail(paymentData: PaymentDetail) {
     return this.httpClient
@@ -26,5 +27,19 @@ export class PaymentService {
     this.httpClient.get<PaymentDetail[]>(this.baseUrl).subscribe((paymentRes)=> {
       this.paymentListChanged.next([...paymentRes]);
     })
+  }
+
+  putPaymentDetail(paymentData: PaymentDetail) {
+    const paymentId = paymentData.paymentDetailId;
+    return this.httpClient
+    .put(this.baseUrl + '/' + paymentId, paymentData)
+    .subscribe({
+      next: (res) => {
+
+      },
+      complete: () => {
+        this.getPaymentDetail();
+      },
+    });
   }
 }

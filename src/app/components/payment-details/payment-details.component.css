@@ -1,0 +1,13 @@
+tbody tr {
+    cursor: pointer;
+    background-color: white!important;
+}
+
+.table tr {
+    transition: background 0.3s;
+}
+
+.table tbody tr:hover,
+.table tbody tr:hover td {
+  background-color: lightblue !important;
+}

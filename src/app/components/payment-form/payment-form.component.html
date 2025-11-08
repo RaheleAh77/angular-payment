@@ -1,5 +1,5 @@
 <form autocomplete="off" #form="ngForm" (ngSubmit)="onSubmit(form)">
-  <input type="hidden" name="paymentDetailId" />
+  <input type="hidden" name="paymentDetailId" [(ngModel)]="paymentDetailForm.paymentDetailId" />
   <div class="form-group mt-3">
     <label for="cardOwnerName">مالک کارت</label>
     <input
@@ -8,7 +8,7 @@
       id="cardOwnerName"
       placeholder="نام و نام خانوادگی"
       name="cardOwnerName"
-      ngModel
+      [(ngModel)]="paymentDetailForm.cardOwnerName"
       required
       #cardOwnerName="ngModel"
       [class.invalid]="cardOwnerName.touched && cardOwnerName.invalid"
@@ -22,7 +22,7 @@
       id="cardNumber"
       placeholder="شماره 16 رقمی"
       name="cardNumber"
-      ngModel
+      [(ngModel)]="paymentDetailForm.cardNumber"
       required
       maxlength="16"
       minlength="16"
@@ -41,7 +41,7 @@
         name="securityCode"
         minlength="3"
         maxlength="3"
-        ngModel
+        [(ngModel)]="paymentDetailForm.securityCode"
         required
         #securityCode="ngModel"
         [class.invalid]="securityCode.touched && securityCode.invalid"
@@ -57,7 +57,7 @@
         name="expirationDate"
         minlength="5"
         maxlength="5"
-        ngModel
+        [(ngModel)]="paymentDetailForm.expirationDate"
         required
         #expirationDate="ngModel"
         [class.invalid]="expirationDate.touched && expirationDate.invalid"
