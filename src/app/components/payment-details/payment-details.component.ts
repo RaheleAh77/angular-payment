@@ -21,4 +21,9 @@ export class PaymentDetailsComponent implements OnInit {
   updateCurrentPayment(paymentDetail: PaymentDetail) {
     this.paymentService.currentPaymentDetail.next({...paymentDetail});
   }
+
+  onDelete(event:Event,paymentId:number){
+    event.stopPropagation();
+    this.paymentService.deletePaymentDetail(paymentId);
+  }
 }

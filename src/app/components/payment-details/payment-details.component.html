@@ -20,7 +20,7 @@
             <td>{{item.cardOwnerName}}</td>
             <td>{{item.cardNumber}}</td>
             <td>{{item.expirationDate}}</td>
-            <td><i class="far fa-trash-alt fa-lg"></i></td>
+            <td><i (click)="onDelete($event,item.paymentDetailId!)" class="far fa-trash-alt fa-lg"></i></td>
           </tr>
         </tbody>
       </table>
